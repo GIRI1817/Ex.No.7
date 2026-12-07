@@ -1,172 +1,148 @@
 # Exno.7-Develop a prompt-based application tailored to their personal needs, fostering creativity and practical problem-solving skills while leveraging the capabilities of large language models.
 
 **Date:** 07-12-2026  
-**Register no.:** 212224060080 
+**Register no.:** 212224060080
 
 ---
 
 ## Aim
-To design and build a prompt-based personal application (**Smart Meal & Kitchen Assistant**) using ChatGPT that helps a user decide what to cook based on available ingredients, time limits, and taste preferences, while showing how prompts improve from basic requests to adaptive, memory-based conversations.
+To develop a prompt-based application using ChatGPT and to demonstrate how to create a personal productivity assistant that organizes daily tasks, manages schedules, suggests wellness tips, and answers general queries—showing the progression from simple to advanced, preference-adaptive prompt designs.
 
 ---
 
 ## AI Tools Required
-- **Primary Tool:** ChatGPT (Large Language Model)
-- **Supporting Tool:** Google Gemini (for comparing clarity and recipe accuracy)
+- **ChatGPT (OpenAI)** — Primary Large Language Model for prompt testing and natural language interaction.
+- **Google Gemini** — Secondary LLM for comparing clarity and response structure.
 
 ---
 
 ## Explanation
-Instead of spending time scrolling through long recipe websites, a Large Language Model can act as a personal kitchen assistant using plain everyday language. 
+Large Language Models (LLMs) can work as helpful everyday assistants when guided with clear prompts. Instead of using rigid forms or menus, the user can talk to the assistant in plain English.
 
-In this experiment, we design a **Smart Meal & Kitchen Assistant** around this core prompt:
+This experiment builds a **Personal Productivity Assistant** using the following core design prompt:
 
-> *"Act as a friendly personal meal assistant. Help me decide what to cook using the ingredients I already have, fit my cooking time limit, suggest simple substitutes if something is missing, and remember my taste preferences over time."*
-
----
-
-## Working Flow
-
-```text
-User Input (Available Ingredients + Time Limit)
-                      │
-                      ▼
-       Recipe & Substitute Matching
-                      │
-                      ▼
-     Simple Step-by-Step Instructions
-                      │
-                      ▼
-    User Feedback ("Too spicy / Liked it")
-                      │
-                      ▼
-      Memory Update (Save Preferences)
-                      │
-                      ▼
-    Better Meal Suggestions Next Time
-```
+> *"Design a personal productivity assistant that can help manage daily tasks, schedule reminders, suggest wellness tips, and answer general queries. The assistant should interact using natural language and be adaptable to the user’s changing preferences over time."*
 
 ---
 
 ## Procedure
 
-1. **Define Core Requirements:** List what the assistant must do—suggest meals from leftover ingredients, respect time limits, offer missing-ingredient swaps, and remember food preferences.
-2. **Design Progressive Prompts:** Start with a simple one-line prompt and gradually add role, constraints, and memory rules.
-3. **Simulate Natural Interaction:** Test realistic everyday inputs like *"I only have 15 minutes and 3 ingredients."*
-4. **Collect User Feedback:** Tell the assistant what worked or didn't work (for example, *"Make it less spicy"*).
-5. **Integrate Basic Memory:** Keep a small preference block in the prompt so future replies automatically adapt to the user's tastes.
+### Step 1: Core Requirements of the Personal Productivity Assistant
+1. **Daily Task Manager:** Understand natural-language tasks, sort them by priority and deadline, and show a clean summary of pending items.
+2. **Smart Scheduler:** Add events with time context, warn the user about overlapping appointments, and suggest free time slots.
+3. **Wellness Tips Generator:** Share practical advice on hydration, exercise, and screen-time breaks, adjusting suggestions based on user feedback.
+4. **General Query Helper:** Answer everyday study or general knowledge questions clearly and briefly.
+5. **Basic Preference Memory:** Remember user likes, dislikes, and schedule habits across turns to personalize future replies.
 
 ---
 
-## Prompt Progression (Simple to Advanced)
+### Step 2: Prompt Progression (Simple to Advanced)
 
-### Level 1: Basic Prompt (Simple Idea)
-**Prompt:**
-```text
-I have bread, eggs, onion, and tomato. What can I cook?
-```
-
-**Output:**
-```text
-You can make a Masala Egg Toast, an Omelette Sandwich, or Tomato Egg Scramble.
-```
-* **Observation:** Helpful, but it doesn't give cooking steps, time estimates, or check what spices/tools the user has.
-
----
-
-### Level 2: Role + Time-Constraint Prompt
-**Prompt:**
-```text
-Act as my personal kitchen assistant. I have bread, eggs, onion, and tomato, and only 15 minutes before class. Suggest one quick meal with simple step-by-step instructions.
-```
-
-**Output:**
-```text
-Meal Idea: 10-Minute Masala Egg Toast
-
-Ingredients Needed: 2 eggs, 2 bread slices, 1 small chopped onion, 1 small tomato, salt, and oil/butter.
-
-Steps:
-1. Beat the eggs in a bowl with chopped onion, tomato, and a pinch of salt.
-2. Heat a pan with a little oil or butter on medium flame.
-3. Pour the egg mix onto the pan and place the bread slices on top before it sets.
-4. Flip once the bottom is cooked, toast the bread side for 1 minute, and serve hot.
-```
-* **Observation:** Much clearer and practical for a busy morning.
+#### 1. Basic Prompt (Task Organization)
+* **Prompt:**  
+  > *"Organize my tasks for today: finish DBMS assignment, buy notebook, prepare for seminar, and go for a walk."*
+* **LLM Output:**  
+  > **Today's Tasks:**  
+  > 1. Finish DBMS assignment  
+  > 2. Prepare for seminar  
+  > 3. Buy notebook  
+  > 4. Go for a walk  
+* **Observation:** Simple and neat, but it does not know deadlines, priorities, or time conflicts.
 
 ---
 
-### Level 3: Smart Substitute & Grocery Helper Prompt
-**Prompt:**
-```text
-Act as my personal meal assistant. I want to make pasta, and I have pasta, garlic, and cheese, but no heavy cream or pasta sauce. Give me a quick fix using normal home ingredients and a 2-item grocery list for next time.
-```
+#### 2. Role + Priority Prompt (Daily Task Manager)
+* **Prompt:**  
+  > *"Act as my Personal Productivity Assistant. Sort these tasks by priority and deadline, and show a pending summary: 'Finish DBMS assignment by 4 PM (urgent)', 'Buy notebook anytime today', 'Prepare seminar slides by 8 PM'."*
+* **LLM Output:**  
 
-**Output:**
-```text
-Quick Fix (Garlic Butter Cheese Pasta):
-Use 2 tablespoons of butter (or olive oil) and 1/4 cup of the starchy water from boiling the pasta. Toss it with garlic and cheese—the starch and cheese melt together into a creamy sauce without needing cream.
+  | Priority | Task | Deadline | Status |
+  | :--- | :--- | :--- | :--- |
+  | **High** | Finish DBMS assignment | 4:00 PM | Pending |
+  | **Medium** | Prepare seminar slides | 8:00 PM | Pending |
+  | **Low** | Buy notebook | Anytime today | Pending |
 
-Mini Grocery List for Next Time:
-1. Canned crushed tomatoes or pasta sauce
-2. Mixed Italian herbs
-```
-* **Observation:** Solves a real problem creatively without forcing the user to go shopping right away.
+* **Observation:** Much more useful—urgent work is clearly placed at the top.
 
 ---
 
-### Level 4: Adaptive Memory & Feedback Prompt
-**Prompt:**
-```text
-You are my adaptive Personal Meal Assistant.
-User Memory:
-- Diet: Vegetarian on Tuesdays and Fridays
-- Spice Level: Mild (dislikes heavy chili)
-- Cooking Time: Under 20 minutes
-- Past Feedback: "Loved the garlic pasta, but yesterday's curry was too oily."
-
-Today is Tuesday, and I have potatoes, peas, and rice. Suggest a quick dinner and ask for feedback at the end.
-```
-
-**Output:**
-```text
-=== PERSONALIZED TUESDAY DINNER ===
-Since today is Tuesday (Vegetarian) and you prefer mild, low-oil meals under 20 minutes:
-
-Dish: Light Jeera Aloo & Peas Pulao (One-Pot Meal — 18 mins)
-- Uses just 1 teaspoon of oil (keeping it light based on your feedback).
-- Mildly seasoned with cumin seeds and a pinch of turmeric—no red chili powder.
-- Cook diced potatoes, peas, and soaked rice together in a pressure cooker for 2 whistles.
-
-Quick Check: How did the spice and oil level feel tonight? Let me know so I can adjust your next recipe!
-```
-* **Observation:** The assistant automatically remembered the Tuesday vegetarian rule, avoided heavy oil and chili based on past feedback, and stayed under the 20-minute limit.
+#### 3. Context-Aware Prompt (Smart Scheduler with Conflict Detection)
+* **Prompt:**  
+  > *"Act as a Smart Scheduler. Check my afternoon events for overlaps and suggest a free slot if needed:*  
+  > *- Existing event: Dentist appointment from 3:00 PM to 4:00 PM.*  
+  > *- New request: Schedule group project discussion at 3:30 PM for 30 minutes."*
+* **LLM Output:**  
+  > **Conflict Detected:** Your **Group project discussion (3:30 PM – 4:00 PM)** overlaps with your **Dentist appointment (3:00 PM – 4:00 PM)**.  
+  > **Suggested Free Slot:** Move the group project discussion to **4:15 PM – 4:45 PM**.  
 
 ---
 
-## Expected Output (Application Features Summary)
+#### 4. Wellness & General Query Prompt
+* **Prompt:**  
+  > *"As my Productivity Assistant, give me one quick wellness tip for long laptop study sessions (hydration/screen break/stretching), and answer this question in 2 sentences: 'What is the Active Recall study method?'"*
+* **LLM Output:**  
+  > **Wellness Tip:** Take a 20-second screen break every 20 minutes by looking at a distant object, and sip a glass of water between study blocks.  
+  > **General Query (Active Recall):** Active Recall is a study technique where you test yourself on a topic from memory instead of passively re-reading notes. This forces your brain to retrieve information, making it stick much longer.
 
-**Personal Meal Assistant Features:**
-1. **Ingredient-Based Meal Finder:**
-   - Accepts everyday natural-language inputs (e.g., *"I have eggs, bread, and 15 minutes"*).
-   - Gives clear, beginner-friendly cooking steps.
-2. **Smart Substitute Helper:**
-   - Suggests easy kitchen swaps when a key ingredient is missing.
-   - Builds short grocery reminders for the next trip.
-3. **Preference & Feedback Memory:**
-   - Remembers dietary days, spice tolerance, and time limits.
-   - Adjusts future recipes automatically based on user feedback.
+---
+
+### Step 3, 4 & 5: Simulated CLI Interaction with Feedback & Preference Memory
+
+To simulate a real command-line interface (CLI) that collects feedback and remembers preferences, the following interactive session was run using an **Adaptive Memory Prompt**:
+
+* **System Memory Stored:**  
+  `{ "user": "Student", "wellness_style": "short desk stretches", "study_preference": "morning slots", "tone": "brief and friendly" }`
+
+```text
+=== Personal Productivity Assistant (CLI Simulation) ===
+
+User > Add a task: Revise Python notes before 7 PM, it's important.
+Assistant > [Task Added] "Revise Python notes" | Priority: High | Deadline: 7:00 PM.
+            Pending Today: 1. Revise Python notes (7:00 PM)
+
+User > Schedule a 1-hour coding practice at 6:30 PM.
+Assistant > [Schedule Note] Coding practice (6:30 PM - 7:30 PM) is close to your 7:00 PM deadline.
+            Free slot available: 7:15 PM - 8:15 PM. Would you like me to book that instead?
+
+User > Yes, book 7:15 PM. Also give me a wellness tip.
+Assistant > [Booked] Coding practice set for 7:15 PM - 8:15 PM.
+            [Wellness Tip] Since you prefer short desk stretches, stand up for 2 minutes,
+            interlace your fingers overhead, and stretch your back.
+
+User > Feedback: Actually, remind me to drink water instead of stretching from now on.
+Assistant > [Memory Updated] Got it! I have updated your wellness preference to "hydration reminders".
+
+User > Give me a wellness tip now.
+Assistant > [Wellness Tip - Adapted] Time for a hydration check! Drink a full glass of water
+            before starting your Python revision.
+```
+
+---
+
+## Expected Output
+
+**Personal Productivity Assistant Features:**
+1. **Daily Task Manager:**
+   - Accepts tasks in plain natural language (e.g., *"Revise Python notes before 7 PM"*).
+   - Organizes tasks by priority and deadline.
+   - Provides clear daily summaries and pending items.
+2. **Smart Scheduler:**
+   - Schedules events and reminders using time context.
+   - Notifies the user of overlapping appointments and suggests free time slots.
+3. **Wellness Tips Generator:**
+   - Suggests daily wellness advice (hydration, exercise, screen-time breaks).
+   - Adapts suggestions automatically based on past user feedback and preferences.
 
 ---
 
 ## Evaluation
 
-| Evaluation Criteria | Observation | Rating |
+| Feature / Criteria | Observation | Result |
 | :--- | :--- | :---: |
-| **Ease of Understanding** | Simple, jargon-free steps anyone can follow in the kitchen. | High |
-| **Practicality** | Uses real leftover ingredients and respects short time limits. | High |
-| **Adaptability (Memory)** | Correctly applied dietary rules and past feedback ("less oil", "mild spice"). | High |
-| **Creativity** | Suggested smart substitutes (pasta water + cheese) instead of extra shopping. | High |
+| **Natural Language Input** | Understood casual task and schedule requests accurately. | High |
+| **Conflict Detection** | Caught overlapping events and offered realistic free slots. | High |
+| **Feedback & Memory** | Switched from desk stretches to hydration tips immediately after feedback. | High |
+| **Readability** | Clean, simple, and easy to follow for everyday student use. | High |
 
 ---
 
@@ -176,8 +152,3 @@ The lab exercise resulted in the creation of a prototype concept for a personal 
 * Foster creativity by designing features suited to their personal or academic lives.
 * Learn prompt engineering techniques for optimal interaction with AI tools.
 * Experience the versatility and utility of generative AI in solving everyday problems.
-
----
-
-## Conclusion
-This experiment showed how an everyday problem—deciding what to cook with limited time and ingredients—can be solved cleanly using prompt engineering. By moving from a simple question to a structured prompt with time limits, substitutes, and user memory, a standard LLM becomes a helpful, personalized assistant that adapts to real-life habits.
